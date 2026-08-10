@@ -1,73 +1,78 @@
-/// Spacing, radii and breakpoint constants lifted from the stylesheet.
+/// Spacing, radii and layout breakpoints.
 abstract final class AppDimens {
-  /// `--r: 18px` — the card corner radius.
+  /// Corner radius of a card.
   static const double cardRadius = 18;
 
-  /// `.chip` pill radius (`999px` in CSS, capped for Flutter).
+  /// Fully rounded pill radius, used by chips and badges.
   static const double pillRadius = 999;
 
-  /// `.pill` badge radius — 12px.
+  /// Corner radius of a status badge.
   static const double badgeRadius = 12;
 
-  /// `.track` / `.fill` radius — 8px.
+  /// Corner radius of a progress track and its fill.
   static const double trackRadius = 8;
 
-  /// `.tile` radius — 12px.
+  /// Corner radius of an alphabet tile.
   static const double tileRadius = 12;
 
-  /// `.grid { gap:16px }`
+  /// Gap between grid cells, horizontally and vertically.
   static const double gridGap = 16;
 
-  /// `.card { padding:18px 18px 16px }`
   static const double cardPaddingHorizontal = 18;
   static const double cardPaddingTop = 18;
   static const double cardPaddingBottom = 16;
 
-  /// `.wrap { max-width:1240px }`
+  /// Maximum width of the page content before it stops growing and centres.
   static const double maxContentWidth = 1240;
 
-  /// `.track { height:16px }`
+  /// Height of a completion-rate track.
   static const double trackHeight = 16;
 
-  /// `.barline { height:6px }`
+  /// Height of the accent strip along the bottom of a KPI card.
   static const double kpiBarlineHeight = 6;
 
-  /// `.card .studs i` — the LEGO nub above each card.
+  // --- Brick studs ---------------------------------------------------------
+  /// The nubs that sit on a card's top edge, giving it its brick look.
   static const double studWidth = 20;
   static const double studHeight = 11;
   static const double studGap = 12;
 
-  /// `.card .studs { left:20px }` for KPI cards, `24px` for sections.
+  /// Inset of the stud pair from the card's leading edge.
   static const double studInsetKpi = 20;
   static const double studInsetSection = 24;
 
-  /// `@media (max-width:1020px)` — collapses 3/4-wide columns to halves.
+  // --- Breakpoints ---------------------------------------------------------
+  /// At or below this width, half- and third-width cards become full width.
   static const double breakpointTablet = 1020;
 
-  /// `@media (max-width:560px)` — collapses everything to a single column.
+  /// At or below this width, every card is full width.
   static const double breakpointMobile = 560;
 }
 
-/// Animation durations, mirroring the timings in the page's script.
+/// Animation durations and easing timings used across the dashboard.
 abstract final class AppDurations {
-  /// `countUp` duration — 1100ms.
+  /// How long a KPI value takes to count up from zero.
   static const Duration countUp = Duration(milliseconds: 1100);
 
-  /// `.fill { transition: width 1.1s }`
+  /// How long a completion track takes to fill to its target width.
   static const Duration trackFill = Duration(milliseconds: 1100);
 
-  /// Line-draw and gauge sweep — 1300ms.
+  /// Line-draw reveal and radial gauge sweep.
   static const Duration chartDraw = Duration(milliseconds: 1300);
 
-  /// Bar grow — 900ms with a 90ms per-index stagger.
+  /// Bar grow, and the delay added per bar so they rise in sequence.
   static const Duration barGrow = Duration(milliseconds: 900);
   static const Duration barStagger = Duration(milliseconds: 90);
 
-  /// `.rise` entrance — 500ms with a 60ms stagger capped at six items.
+  /// Card entrance, and the delay added per card.
+  ///
+  /// The stagger is capped so a long page does not make later cards wait
+  /// noticeably longer than the first few.
   static const Duration rise = Duration(milliseconds: 500);
   static const Duration riseStagger = Duration(milliseconds: 60);
   static const int riseStaggerCap = 6;
 
-  /// Delay before the completion tracks start filling.
+  /// Beat before the completion tracks start filling, so the card has settled
+  /// into place first.
   static const Duration trackFillDelay = Duration(milliseconds: 120);
 }

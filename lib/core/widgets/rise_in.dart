@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_dimens.dart';
 
-/// Ports the `.rise` → `.rise.in` entrance: fade up 14px over 500ms, with a
-/// 60ms per-index stagger capped at six items (as the page's
-/// `IntersectionObserver` wiring does).
+/// Entrance animation for a card: fades in while rising 14px into place.
+///
+/// [index] staggers each card slightly after the one before it, so a screenful
+/// arrives as a cascade rather than all at once.
 class RiseIn extends StatefulWidget {
   const RiseIn({
     required this.child,
@@ -40,7 +41,7 @@ class _RiseInState extends State<RiseIn> with SingleTickerProviderStateMixin {
   ).animate(
     CurvedAnimation(
       parent: _controller,
-      // `cubic-bezier(.2,.7,.2,1)` from the stylesheet.
+      // Fast out of the gate, gently settling at the end.
       curve: const Cubic(0.2, 0.7, 0.2, 1),
     ),
   );

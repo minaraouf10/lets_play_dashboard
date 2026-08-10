@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
-/// The Let's Play brick mark, painted from the same 100×100 viewBox as the
-/// inline SVG in the source page.
+/// The Let's Play brick mark: a cobalt brick with two gold studs on top and
+/// four coloured tiles inside a gold frame.
 class LetsPlayLogo extends StatelessWidget {
   const LetsPlayLogo({this.size = 56, super.key});
 
@@ -19,7 +19,6 @@ class LetsPlayLogo extends StatelessWidget {
         height: size,
         child: CustomPaint(
           painter: const _LogoPainter(),
-          // `filter: drop-shadow(0 6px 12px rgba(18,38,166,.35))`
           child: const SizedBox.expand(),
         ),
       ),
@@ -30,12 +29,13 @@ class LetsPlayLogo extends StatelessWidget {
 class _LogoPainter extends CustomPainter {
   const _LogoPainter();
 
-  /// The SVG's coordinate space; every rect below is expressed in it.
-  static const double _viewBox = 100;
+  /// The mark is designed on a 100×100 grid; every rectangle below is
+  /// expressed in that space and scaled to the requested size.
+  static const double _designSize = 100;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double s = size.shortestSide / _viewBox;
+    final double s = size.shortestSide / _designSize;
 
     void brick(
       double x,

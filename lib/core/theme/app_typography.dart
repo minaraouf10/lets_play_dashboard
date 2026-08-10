@@ -4,16 +4,16 @@ import 'app_colors.dart';
 
 /// Font families and the named text styles used across the dashboard.
 ///
-/// `display` maps to the CSS `--display` stack (Baloo 2) and `body` to
-/// `--body` (Cairo).
+/// Two families carry the whole design: [display] for anything numeric or
+/// headline-sized, [body] for everything else including all Arabic copy.
 abstract final class AppTypography {
-  /// `--display: "Baloo 2"` — numerals, headlines and pills.
+  /// Baloo 2 — numerals, headlines and pills.
   static const String display = 'Baloo2';
 
-  /// `--body: "Cairo"` — labels, captions and Arabic copy.
+  /// Cairo — labels, captions and Arabic copy.
   static const String body = 'Cairo';
 
-  /// `.brand h1` — clamp(20px, 2.4vw, 27px), weight 800.
+  /// The "Let's Play · Impact Dashboard" word-mark.
   static const TextStyle brandTitle = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w800,
@@ -23,7 +23,7 @@ abstract final class AppTypography {
     color: AppColors.ink,
   );
 
-  /// `.brand .sub` — 12.5px, weight 600.
+  /// The tagline under the word-mark.
   static const TextStyle brandSubtitle = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -31,7 +31,7 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `.card h3` — uppercase 12.5px tracking .06em.
+  /// The uppercase, letter-spaced label above a KPI value.
   static const TextStyle cardEyebrow = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w700,
@@ -40,7 +40,7 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `.card .h3ar` — the Arabic sub-label under each eyebrow.
+  /// The Arabic sub-label under each eyebrow.
   static const TextStyle cardEyebrowArabic = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -48,7 +48,7 @@ abstract final class AppTypography {
     color: AppColors.subtleLabel,
   );
 
-  /// `.kpi .num` — clamp(30px, 3.6vw, 40px), weight 800.
+  /// The large headline number on a KPI card.
   static const TextStyle kpiValue = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w800,
@@ -58,7 +58,7 @@ abstract final class AppTypography {
     color: AppColors.ink,
   );
 
-  /// `.kpi .unit` — the trailing "hrs" suffix.
+  /// The trailing "hrs" suffix.
   static const TextStyle kpiUnit = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w700,
@@ -66,7 +66,7 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `.kpi .foot` — the caption under each KPI value.
+  /// The caption under each KPI value.
   static const TextStyle kpiFooter = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -74,7 +74,7 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `.delta` — the ▲ 12% badge.
+  /// The period-over-period change badge, e.g. "▲ 12%".
   static const TextStyle delta = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w800,
@@ -82,7 +82,7 @@ abstract final class AppTypography {
     height: 1.2,
   );
 
-  /// `.head .big` — section headline.
+  /// Section headline.
   static const TextStyle sectionTitle = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w700,
@@ -91,7 +91,7 @@ abstract final class AppTypography {
     color: AppColors.ink,
   );
 
-  /// `.head .cap` — section caption.
+  /// Section caption.
   static const TextStyle sectionCaption = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -99,7 +99,7 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `.pill` — the coloured status badge in a section header.
+  /// The coloured status badge in a section header.
   static const TextStyle pill = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w800,
@@ -107,7 +107,7 @@ abstract final class AppTypography {
     color: Colors.white,
   );
 
-  /// `.chip` — header chips.
+  /// Header chips.
   static const TextStyle chip = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w700,
@@ -115,7 +115,7 @@ abstract final class AppTypography {
     color: AppColors.ink,
   );
 
-  /// `.stage .name` — completion-stage label.
+  /// Completion-stage label.
   static const TextStyle stageName = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -123,7 +123,7 @@ abstract final class AppTypography {
     color: AppColors.ink,
   );
 
-  /// `.stage .name .ar` — Arabic stage label.
+  /// Arabic stage label.
   static const TextStyle stageNameArabic = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -131,14 +131,14 @@ abstract final class AppTypography {
     color: AppColors.subtleLabel,
   );
 
-  /// `.stage .pct` — percentage readout beside a track.
+  /// Percentage readout beside a track.
   static const TextStyle stagePercent = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w800,
     fontSize: 14,
   );
 
-  /// `.gauge-num` — the large radial-gauge value.
+  /// The large radial-gauge value.
   static const TextStyle gaugeValue = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w800,
@@ -148,7 +148,7 @@ abstract final class AppTypography {
     color: AppColors.green,
   );
 
-  /// `.gauge-sub` — caption beneath the gauge.
+  /// Caption beneath the gauge.
   static const TextStyle gaugeCaption = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -156,7 +156,7 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `.legend` — chart legend entries.
+  /// Chart legend entries.
   static const TextStyle legend = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -164,7 +164,7 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `.ret .b .v` — retention bucket value.
+  /// Retention bucket value.
   static const TextStyle retentionValue = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w800,
@@ -172,7 +172,7 @@ abstract final class AppTypography {
     height: 1,
   );
 
-  /// `.ret .b .k` — retention bucket key (DAY 1 / DAY 7 / DAY 30).
+  /// Retention bucket key (DAY 1 / DAY 7 / DAY 30).
   static const TextStyle retentionKey = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w700,
@@ -181,14 +181,14 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `.tile` — alphabet tile glyph.
+  /// Alphabet tile glyph.
   static const TextStyle alphabetTile = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w700,
     fontSize: 20,
   );
 
-  /// `.alpha-foot` — footer row under the alphabet grid.
+  /// Footer row under the alphabet grid.
   static const TextStyle alphabetFooter = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -196,7 +196,7 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `.axis` — numeric axis ticks.
+  /// Numeric axis ticks.
   static const TextStyle axis = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -204,7 +204,7 @@ abstract final class AppTypography {
     color: AppColors.subtleLabel,
   );
 
-  /// `.glabel` — categorical labels along the x-axis.
+  /// Categorical labels along the x-axis.
   static const TextStyle graphLabel = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,
@@ -228,7 +228,7 @@ abstract final class AppTypography {
     color: AppColors.muted,
   );
 
-  /// `footer` — page footer copy.
+  /// Page footer copy.
   static const TextStyle footer = TextStyle(
     fontFamily: body,
     fontWeight: FontWeight.w600,

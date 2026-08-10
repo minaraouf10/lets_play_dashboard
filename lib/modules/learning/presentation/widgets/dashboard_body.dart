@@ -22,14 +22,14 @@ import 'kpi_card.dart';
 import 'retention_row.dart';
 import 'stage_completion_list.dart';
 
-/// The full dashboard layout: header, four KPI cards, and the five panels,
-/// laid out on the same 12-column grid as the source page.
+/// The full dashboard layout: header, four KPI cards, and the six panels,
+/// arranged on a responsive 12-column grid.
 class DashboardBody extends StatelessWidget {
   const DashboardBody({required this.state, super.key});
 
   final DashboardState state;
 
-  /// KPI accents in source order: cobalt, coral, tangerine, gold.
+  /// One accent per KPI card, applied in display order.
   static const List<Color> _kpiAccents = <Color>[
     AppColors.cobalt,
     AppColors.coral,
@@ -37,7 +37,7 @@ class DashboardBody extends StatelessWidget {
     AppColors.gold,
   ];
 
-  /// Stage track colours, matching the `STAGES` array in the script.
+  /// One colour per lesson stage, cycled if there are more stages.
   static const List<Color> _stageColors = <Color>[
     AppColors.cobalt,
     AppColors.tangerine,
@@ -47,7 +47,7 @@ class DashboardBody extends StatelessWidget {
     AppColors.cobalt,
   ];
 
-  /// Assessment bar colours, matching the `bars()` call in the script.
+  /// One colour per assessment bar, cycled if there are more letters.
   static const List<Color> _assessmentColors = <Color>[
     AppColors.coral,
     AppColors.cobalt,
@@ -56,7 +56,7 @@ class DashboardBody extends StatelessWidget {
     AppColors.gold,
   ];
 
-  /// Mastered-tile colours, matching the `MASTERED` map in the script.
+  /// Colour cycle applied to mastered alphabet tiles.
   static const List<Color> _masteredColors = <Color>[
     AppColors.coral,
     AppColors.cobalt,
@@ -80,7 +80,7 @@ class DashboardBody extends StatelessWidget {
               context.read<DashboardCubit>().changeRange(range),
         ),
 
-        // Row 1 — four KPI cards at `.col-3` each.
+        // Row 1 — four KPI cards, a quarter of the width each.
         ResponsiveGrid(
           cells: <GridCell>[
             for (int i = 0; i < snapshot.metrics.length; i++)
@@ -98,7 +98,7 @@ class DashboardBody extends StatelessWidget {
         ),
         const SizedBox(height: AppDimens.gridGap),
 
-        // Row 2 — learning progress (col-8) and pronunciation gauge (col-4).
+        // Row 2 — learning progress two-thirds wide, gauge one-third.
         ResponsiveGrid(
           cells: <GridCell>[
             GridCell(
@@ -119,7 +119,7 @@ class DashboardBody extends StatelessWidget {
         ),
         const SizedBox(height: AppDimens.gridGap),
 
-        // Row 3 — completion rates and assessment scores, `.col-6` each.
+        // Row 3 — completion rates and assessment scores, half each.
         ResponsiveGrid(
           cells: <GridCell>[
             GridCell(
@@ -146,7 +146,7 @@ class DashboardBody extends StatelessWidget {
         ),
         const SizedBox(height: AppDimens.gridGap),
 
-        // Row 4 — engagement and the alphabet grid, `.col-6` each.
+        // Row 4 — engagement and the alphabet grid, half each.
         ResponsiveGrid(
           cells: <GridCell>[
             GridCell(

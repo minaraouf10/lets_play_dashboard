@@ -7,8 +7,8 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/count_up_text.dart';
 
-/// Port of the page's `gauge()` helper: a track ring plus a rounded progress
-/// ring sweeping clockwise from 12 o'clock, with the value centred inside.
+/// A radial gauge: a muted track ring under a rounded progress ring that
+/// sweeps clockwise from 12 o'clock, with the value centred inside.
 class AccuracyGauge extends StatefulWidget {
   const AccuracyGauge({
     required this.percent,
@@ -93,10 +93,11 @@ class _GaugePainter extends CustomPainter {
   final double fraction;
   final Color color;
 
-  /// `stroke-width: 16` against a 200-unit viewBox.
+  /// Ring thickness as a fraction of the widget's size, so the gauge scales
+  /// proportionally at any diameter.
   static const double _strokeRatio = 16 / 200;
 
-  /// `r: 78` against a 200-unit viewBox.
+  /// Ring radius as a fraction of the widget's size.
   static const double _radiusRatio = 78 / 200;
 
   @override
@@ -118,7 +119,7 @@ class _GaugePainter extends CustomPainter {
 
     canvas.drawArc(
       Rect.fromCircle(center: centre, radius: radius),
-      // `transform: rotate(-90 …)` — start at the top.
+      // Start the sweep at 12 o'clock rather than 3 o'clock.
       -math.pi / 2,
       2 * math.pi * fraction,
       false,

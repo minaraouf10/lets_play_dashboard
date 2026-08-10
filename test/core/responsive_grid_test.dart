@@ -15,20 +15,17 @@ void main() {
       );
     });
 
-    test('tablet collapses .col-3/.col-4 to half width', () {
-      // `@media (max-width:1020px) { .col-3, .col-4 { span 6 } }`
+    test('tablet pairs up quarter- and third-width cards', () {
       expect(resolveColumnSpan(desktopSpan: 3, size: ScreenSize.tablet), 6);
       expect(resolveColumnSpan(desktopSpan: 4, size: ScreenSize.tablet), 6);
     });
 
-    test('tablet collapses .col-6/.col-8 to full width', () {
-      // `@media (max-width:1020px) { .col-6, .col-8 { span 12 } }`
+    test('tablet makes half- and two-thirds-width cards full width', () {
       expect(resolveColumnSpan(desktopSpan: 6, size: ScreenSize.tablet), 12);
       expect(resolveColumnSpan(desktopSpan: 8, size: ScreenSize.tablet), 12);
     });
 
     test('mobile makes every card full width', () {
-      // `@media (max-width:560px) { .col-3, .col-4 { span 12 } }`
       for (final int span in <int>[3, 4, 6, 8]) {
         expect(
           resolveColumnSpan(desktopSpan: span, size: ScreenSize.mobile),
@@ -55,7 +52,7 @@ void main() {
       return resolved;
     }
 
-    testWidgets('classifies widths against the stylesheet breakpoints', (
+    testWidgets('classifies widths against the layout breakpoints', (
       WidgetTester tester,
     ) async {
       expect(await sizeAt(tester, 480), ScreenSize.mobile);
@@ -66,7 +63,7 @@ void main() {
       expect(await sizeAt(tester, 1440), ScreenSize.desktop);
     });
 
-    testWidgets('page padding follows clamp(14px, 3vw, 34px)', (
+    testWidgets('page padding is 3% of width, clamped to 14–34px', (
       WidgetTester tester,
     ) async {
       Future<double> paddingAt(double width) async {

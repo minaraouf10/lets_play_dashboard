@@ -6,8 +6,8 @@ import 'app_typography.dart';
 
 /// Assembles the [ThemeData] the whole app runs on.
 ///
-/// The dashboard mock commits to a single light look, so [dark] currently
-/// re-uses the light scheme rather than inventing an unreviewed dark palette.
+/// The design commits to a single light look, so [dark] currently re-uses the
+/// light scheme rather than inventing an unreviewed dark palette.
 abstract final class AppTheme {
   static ThemeData get light {
     final ColorScheme scheme = ColorScheme.fromSeed(
@@ -79,7 +79,7 @@ abstract final class AppTheme {
     );
   }
 
-  /// The mock is light-only; dark mode intentionally mirrors it until a dark
+  /// The design is light-only; dark mode intentionally mirrors it until a dark
   /// palette is designed rather than guessed at.
   static ThemeData get dark => light;
 

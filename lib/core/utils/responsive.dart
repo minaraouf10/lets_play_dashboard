@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/app_dimens.dart';
 
-/// The three layout bands the stylesheet's media queries define.
+/// The three layout bands the dashboard adapts between.
 enum ScreenSize { mobile, tablet, desktop }
 
 /// Resolves the active [ScreenSize] and the column span each card should take.
@@ -28,12 +28,11 @@ extension ResponsiveContext on BuildContext {
         ScreenSize.desktop => desktop,
       };
 
-  /// `.wrap { padding: 22px clamp(14px,3vw,34px) 40px }`
+  /// Horizontal page padding: 3% of the viewport, held between 14 and 34px.
   double get pagePadding => (screenWidth * 0.03).clamp(14.0, 34.0);
 }
 
-/// Translates a desktop 12-column span into the span for the current band,
-/// following the `@media` rules in the source stylesheet.
+/// Translates a desktop 12-column span into the span for the current band.
 int resolveColumnSpan({
   required int desktopSpan,
   required ScreenSize size,
@@ -41,9 +40,9 @@ int resolveColumnSpan({
   const int totalColumns = 12;
   return switch (size) {
     ScreenSize.desktop => desktopSpan,
-    // `@media (max-width:1020px)`: 3/4 → 6, 6/8 → 12.
+    // Quarter- and third-width cards pair up; halves go full width.
     ScreenSize.tablet => desktopSpan <= 4 ? 6 : totalColumns,
-    // `@media (max-width:560px)`: everything becomes full width.
+    // Everything stacks.
     ScreenSize.mobile => totalColumns,
   };
 }

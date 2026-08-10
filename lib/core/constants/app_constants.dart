@@ -15,7 +15,7 @@ abstract final class AppConstants {
   /// Learners must score at least this to pass a pronunciation attempt.
   static const int pronunciationPassThreshold = 60;
 
-  /// Tiles per row in the alphabet grid (`grid-template-columns: repeat(7,1fr)`).
+  /// Tiles per row in the alphabet grid — 7 columns over 4 rows for 28 letters.
   static const int alphabetGridColumns = 7;
 
   /// The number of lesson stages a letter is broken into.

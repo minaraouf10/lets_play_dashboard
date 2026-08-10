@@ -24,7 +24,7 @@ class RetentionBucket extends Equatable {
     required this.percent,
   });
 
-  /// 1, 7 or 30 — the "DAY N" label in the mock.
+  /// Days since a learner's first session — typically 1, 7 or 30.
   final int dayOffset;
 
   /// Share of learners still active at that offset, 0–100.
@@ -47,7 +47,7 @@ class EngagementStats extends Equatable {
   final List<TimeSeriesPoint> weeklyActive;
   final List<RetentionBucket> retention;
 
-  /// Stickiness ratio, 0–1 (`DAU/MAU 0.42` in the mock).
+  /// Stickiness ratio, 0–1: daily actives divided by monthly actives.
   final double dauMauRatio;
 
   @override

@@ -5,10 +5,9 @@ import 'package:lets_play_dashboard/modules/learning/domain/entities/engagement_
 import 'package:lets_play_dashboard/modules/learning/domain/entities/lesson_stage.dart';
 import 'package:lets_play_dashboard/modules/learning/domain/entities/letter_mastery.dart';
 
-/// The illustrative dataset from the original dashboard mock, as entities.
+/// An illustrative dashboard dataset, shared across tests.
 ///
-/// Values match the source page exactly so tests assert against the same
-/// figures the design was reviewed with.
+/// Fixed values so assertions can check exact figures rather than ranges.
 DashboardSnapshot buildSampleSnapshot({
   DateRange range = DateRange.last90Days,
 }) {

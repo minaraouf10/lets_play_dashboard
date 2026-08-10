@@ -6,8 +6,8 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/letter_mastery.dart';
 
-/// `.alpha` — the 7-column, right-to-left grid of Arabic letters, with
-/// mastered tiles filled in brand colours and carrying a highlight dot.
+/// A 7-column, right-to-left grid of Arabic letters. Mastered tiles are
+/// filled in brand colours and carry a highlight dot; the rest stay muted.
 class AlphabetGrid extends StatelessWidget {
   const AlphabetGrid({
     required this.letters,
@@ -31,7 +31,7 @@ class AlphabetGrid extends StatelessWidget {
     // inside an IntrinsicHeight (see ResponsiveGrid) and a lazy viewport
     // cannot report intrinsic dimensions.
     return Directionality(
-      // The source sets `direction:rtl` on the grid so ا lands top-right.
+      // Arabic reads right to left, so ا belongs in the top-right corner.
       textDirection: TextDirection.rtl,
       child: Padding(
         padding: const EdgeInsets.only(top: 10),
@@ -80,7 +80,7 @@ class AlphabetGrid extends StatelessWidget {
   }
 }
 
-/// `.tile` / `.tile.on` — an idle or mastered letter square.
+/// A single letter square, in its idle or mastered state.
 class _LetterTile extends StatelessWidget {
   const _LetterTile({required this.letter, this.color});
 
@@ -113,7 +113,8 @@ class _LetterTile extends StatelessWidget {
                 ),
               ),
             ),
-            // `.tile.on::after` — the small gloss dot in the leading corner.
+            // A small gloss dot in the leading corner, so a mastered tile
+            // reads as a moulded plastic brick.
             if (isMastered)
               const PositionedDirectional(
                 top: 5,

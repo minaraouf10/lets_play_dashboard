@@ -5,7 +5,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/engagement_stats.dart';
 
-/// `.ret` — three equal-width retention tiles (DAY 1 / DAY 7 / DAY 30).
+/// Equal-width retention tiles, one per bucket (DAY 1 / DAY 7 / DAY 30).
 class RetentionRow extends StatelessWidget {
   const RetentionRow({
     required this.buckets,
@@ -43,7 +43,7 @@ class RetentionRow extends StatelessWidget {
   }
 }
 
-/// `.ret .b` — a single value/label tile on the muted track surface.
+/// A single retention value and its label, on a muted surface.
 class _RetentionTile extends StatelessWidget {
   const _RetentionTile({required this.bucket, required this.color});
 

@@ -5,8 +5,8 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/letter_mastery.dart';
 
-/// Port of the page's `bars()` helper: grid, staggered grow-up bars, a white
-/// "stud" across each bar's shoulder, a value above and a letter below.
+/// A bar chart whose bars grow up in sequence, each finished with a white
+/// "stud" across its shoulder, a value above and a letter below.
 class AssessmentBarChart extends StatefulWidget {
   const AssessmentBarChart({
     required this.scores,
@@ -161,7 +161,7 @@ class _BarChartPainter extends CustomPainter {
     final double local = spanFraction == 0
         ? 1.0
         : ((progress - startFraction) / spanFraction).clamp(0.0, 1.0);
-    // `cubic-bezier(.2,.7,.2,1)` in the source.
+    // Fast out of the gate, gently settling at full height.
     final double eased = const Cubic(0.2, 0.7, 0.2, 1).transform(local);
 
     final double fullHeight = innerHeight * scores[index].score / _maxScore;

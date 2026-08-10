@@ -99,7 +99,7 @@ class _Stud extends StatelessWidget {
           bottomRight: Radius.circular(3),
         ),
       ),
-      // `inset 0 -3px 0 rgba(0,0,0,.10)` — a darker lip along the bottom.
+      // A darker lip along the bottom, so the stud reads as raised.
       child: Align(
         alignment: Alignment.bottomCenter,
         child: Container(

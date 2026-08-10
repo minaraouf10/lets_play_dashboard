@@ -1,68 +1,64 @@
 import 'package:flutter/material.dart';
 
-/// Design tokens ported 1:1 from the Let's Play dashboard stylesheet.
+/// The dashboard's colour palette.
 ///
-/// Each constant mirrors a CSS custom property so the Flutter build and the
-/// original web mock stay visually in lockstep.
+/// Every colour the app paints is named here, so a brand change is a single
+/// edit rather than a search for hex literals.
 abstract final class AppColors {
   // --- Brand ---------------------------------------------------------------
-  /// `--cobalt: #1E37E0`
   static const Color cobalt = Color(0xFF1E37E0);
 
-  /// `--cobalt-deep: #1226A6`
+  /// Darker cobalt, used for borders on cobalt-filled surfaces.
   static const Color cobaltDeep = Color(0xFF1226A6);
 
-  /// `--coral: #EE4D5A`
   static const Color coral = Color(0xFFEE4D5A);
 
-  /// `--gold: #FFC81F`
   static const Color gold = Color(0xFFFFC81F);
 
-  /// `--tangerine: #F2913A`
   static const Color tangerine = Color(0xFFF2913A);
 
-  /// `--green: #1FB584`
   static const Color green = Color(0xFF1FB584);
 
   // --- Surfaces & text -----------------------------------------------------
-  /// `--canvas: #EEF1FF`
+  /// Page background.
   static const Color canvas = Color(0xFFEEF1FF);
 
-  /// `--card: #FFFFFF`
+  /// Card background.
   static const Color card = Color(0xFFFFFFFF);
 
-  /// `--ink: #141A3C`
+  /// Primary text.
   static const Color ink = Color(0xFF141A3C);
 
-  /// `--muted: #5C6390`
+  /// Secondary text and captions.
   static const Color muted = Color(0xFF5C6390);
 
-  /// `--line: #E3E7F7`
+  /// Hairline borders and dividers.
   static const Color line = Color(0xFFE3E7F7);
 
-  /// Track / empty-state fill used by bars, gauges and tiles (`#EEF1FB`).
+  /// Track / empty-state fill used by bars, gauges and tiles.
   static const Color track = Color(0xFFEEF1FB);
 
-  /// Secondary label tone used for Arabic sub-captions (`#9AA0C4`).
+  /// Tertiary label tone, used for Arabic sub-captions and axis ticks.
   static const Color subtleLabel = Color(0xFF9AA0C4);
 
-  /// Idle alphabet tile glyph colour (`#B7BDDD`).
+  /// Glyph colour for a letter tile that is not yet mastered.
   static const Color tileIdle = Color(0xFFB7BDDD);
 
-  /// Text colour riding on top of the gold pill (`#4A3A02`).
+  /// Text colour riding on top of the gold pill, for contrast.
   static const Color onGold = Color(0xFF4A3A02);
 
-  /// Positive-delta foreground (`#0F8F66`).
+  /// Foreground of a positive change badge.
   static const Color deltaUp = Color(0xFF0F8F66);
 
-  /// Positive-delta background — `rgba(31,181,132,.14)`.
+  /// Background of a positive change badge — green at 14% opacity.
   static const Color deltaUpSurface = Color(0x241FB584);
 
-  /// Halo around the "live" status dot — `rgba(31,181,132,.16)`.
+  /// Halo around the "live" status dot — green at 16% opacity.
   static const Color liveDotHalo = Color(0x291FB584);
 
   // --- Shadows -------------------------------------------------------------
-  /// `--shadow` — the two-part LEGO-brick lift used by cards.
+  /// The two-part brick lift used by cards: a tight contact shadow plus a
+  /// wide, soft ambient one.
   static const List<BoxShadow> shadow = <BoxShadow>[
     BoxShadow(
       color: Color(0x1A1226A6),
@@ -76,7 +72,7 @@ abstract final class AppColors {
     ),
   ];
 
-  /// `--shadow-sm` — the lighter variant used by chips and mastered tiles.
+  /// Lighter variant of [shadow], used by chips and mastered tiles.
   static const List<BoxShadow> shadowSm = <BoxShadow>[
     BoxShadow(
       color: Color(0x141226A6),

@@ -74,8 +74,7 @@ void main() {
     expect(find.text('Arabic letters mastered'), findsOneWidget);
 
     // Derived pill values computed by the entity, not hard-coded in the UI.
-    // Note: the HTML mock hard-coded "74% overall", but the mean of its own
-    // six stage values is 76.83%. The entity derives it, so 77% is correct.
+    // Derived from the six stage values (mean 76.83%), not stored.
     expect(find.text('77% overall'), findsOneWidget);
     expect(find.text('82 / 100 avg'), findsOneWidget);
     expect(find.text('DAU/MAU 0.42'), findsOneWidget);
@@ -87,8 +86,8 @@ void main() {
       find.textContaining('Build the letter', findRichText: true),
       findsOneWidget,
     );
-    // "Listen & repeat" appears twice, as in the source page: once as a stage
-    // row and once in the pronunciation gauge caption.
+    // "Listen & repeat" appears twice by design: once as a stage row and
+    // once in the pronunciation gauge caption.
     expect(
       find.textContaining('Listen & repeat', findRichText: true),
       findsNWidgets(2),

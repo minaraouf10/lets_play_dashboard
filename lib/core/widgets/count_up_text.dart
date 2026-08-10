@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import '../theme/app_dimens.dart';
 import '../utils/formatters.dart';
 
-/// Ports the page's `countUp()` helper: animates 0 → [value] with the same
-/// cubic ease-out (`1 - (1-p)^3`) and thousands separators.
+/// Animates a number from 0 up to [value] on first build, easing out so it
+/// decelerates into its final figure.
 ///
-/// Respects the platform's reduce-motion setting, matching the stylesheet's
-/// `@media (prefers-reduced-motion:reduce)` block.
+/// Respects the platform's reduce-motion accessibility setting: when that is
+/// on, the final value is shown immediately with no animation.
 class CountUpText extends StatefulWidget {
   const CountUpText({
     required this.value,

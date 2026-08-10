@@ -11,8 +11,8 @@ import 'dashboard_remote_data_source.dart';
 /// In-memory stand-in for [DashboardRemoteDataSource], used before Firestore
 /// holds any `dashboard_snapshots` documents.
 ///
-/// Serves the illustrative dataset from the original design mock, so the
-/// dashboard renders exactly as designed with no backend at all.
+/// Serves an illustrative dataset so the dashboard renders fully with no
+/// backend at all.
 class FakeDashboardDataSource implements DashboardRemoteDataSource {
   const FakeDashboardDataSource();
 

@@ -7,17 +7,16 @@ import '../utils/responsive.dart';
 class GridCell {
   const GridCell({required this.desktopSpan, required this.child});
 
-  /// Span out of 12 columns, matching `.col-3` / `.col-4` / `.col-6` / `.col-8`.
+  /// How many of the 12 columns this cell occupies on a wide screen.
   final int desktopSpan;
 
   final Widget child;
 }
 
-/// Reproduces `.grid { display:grid; grid-template-columns:repeat(12,1fr) }`
-/// together with the two media queries that collapse spans on narrow screens.
+/// A 12-column grid that collapses spans on narrower screens.
 ///
-/// Children in the same visual row are stretched to equal height, which is what
-/// CSS grid does by default and what keeps side-by-side cards aligned.
+/// Children in the same visual row are stretched to equal height, which keeps
+/// side-by-side cards aligned regardless of their content length.
 class ResponsiveGrid extends StatelessWidget {
   const ResponsiveGrid({
     required this.cells,
@@ -39,7 +38,7 @@ class ResponsiveGrid extends StatelessWidget {
         final double columnWidth =
             (constraints.maxWidth - gap * (_totalColumns - 1)) / _totalColumns;
 
-        // Pack cells into rows of at most 12 columns, the way CSS grid flows.
+        // Pack cells into rows of at most 12 columns, wrapping when full.
         final List<List<({GridCell cell, int span})>> rows =
             <List<({GridCell cell, int span})>>[];
         List<({GridCell cell, int span})> current =

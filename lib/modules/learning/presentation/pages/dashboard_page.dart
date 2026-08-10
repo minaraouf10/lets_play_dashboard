@@ -33,8 +33,7 @@ class DashboardView extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.canvas,
       body: DecoratedBox(
-        // Two radial blooms over the flat canvas, matching the `body`
-        // background in the stylesheet.
+        // Two soft radial blooms over the flat canvas, warming the corners.
         decoration: const BoxDecoration(
           gradient: RadialGradient(
             center: Alignment(0.7, -1.1),

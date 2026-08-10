@@ -7,8 +7,8 @@ import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/dashboard_snapshot.dart';
 import 'lets_play_logo.dart';
 
-/// `header.top` — the logo/word-mark block on one side and the status chips,
-/// including the range selector, on the other.
+/// The page header: logo and word-mark on one side, status chips and the
+/// reporting-range selector on the other.
 class DashboardHeader extends StatelessWidget {
   const DashboardHeader({
     required this.range,
@@ -61,7 +61,7 @@ class DashboardHeader extends StatelessWidget {
   }
 }
 
-/// `.brand` — logo plus the two-line word-mark.
+/// Logo plus the two-line word-mark.
 class _Brand extends StatelessWidget {
   const _Brand();
 
@@ -105,7 +105,7 @@ class _Brand extends StatelessWidget {
   }
 }
 
-/// `.chip` — the pill container shared by every header chip.
+/// The rounded pill container shared by every header chip.
 class _Chip extends StatelessWidget {
   const _Chip({
     required this.child,
@@ -132,7 +132,7 @@ class _Chip extends StatelessWidget {
   }
 }
 
-/// `.chip` with the pulsing green status dot.
+/// The chip carrying the green "live data" status dot.
 class _LiveChip extends StatelessWidget {
   const _LiveChip();
 
@@ -151,7 +151,7 @@ class _LiveChip extends StatelessWidget {
   }
 }
 
-/// The `.dot` with its `box-shadow: 0 0 0 4px rgba(31,181,132,.16)` halo.
+/// The status dot, ringed by a soft green halo.
 class _StatusDot extends StatelessWidget {
   const _StatusDot();
 
@@ -171,7 +171,7 @@ class _StatusDot extends StatelessWidget {
   }
 }
 
-/// `label.chip` wrapping the date-range `<select>`.
+/// The chip wrapping the reporting-range dropdown.
 class _RangeChip extends StatelessWidget {
   const _RangeChip({required this.range, required this.onChanged});
 
@@ -215,7 +215,7 @@ class _RangeChip extends StatelessWidget {
   }
 }
 
-/// The page `footer` — two muted notes separated across the full width.
+/// The page footer: two muted notes spread across the full width.
 class DashboardFooter extends StatelessWidget {
   const DashboardFooter({super.key});
 

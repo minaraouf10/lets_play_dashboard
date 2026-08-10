@@ -8,7 +8,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/lesson_stage.dart';
 
-/// `.stages` — one labelled, animated progress track per lesson stage.
+/// One labelled, animated progress track per lesson stage.
 class StageCompletionList extends StatelessWidget {
   const StageCompletionList({
     required this.stages,
@@ -41,7 +41,7 @@ class StageCompletionList extends StatelessWidget {
   }
 }
 
-/// `.stage` — the name/percentage row above a full-width track.
+/// A stage's name and percentage, above its full-width track.
 class _StageRow extends StatelessWidget {
   const _StageRow({required this.stage, required this.color});
 
@@ -86,8 +86,7 @@ class _StageRow extends StatelessWidget {
   }
 }
 
-/// `.track` + `.fill` — a rounded rail whose fill animates out to width, with
-/// the diagonal-stripe wash the source paints via a repeating gradient.
+/// A rounded rail whose coloured fill animates out to its target width.
 class _Track extends StatelessWidget {
   const _Track({required this.fraction, required this.color});
 
@@ -119,8 +118,8 @@ class _Track extends StatelessWidget {
                   borderRadius:
                       BorderRadius.circular(AppDimens.trackRadius),
                 ),
-                // `linear-gradient(90deg, rgba(255,255,255,.28) 0 6px,
-                //  transparent 6px 22px)` repeated every 22px.
+                // Repeating pale stripes along the fill, giving the bar the
+                // look of studded bricks laid end to end.
                 child: CustomPaint(
                   painter: const _StripePainter(),
                   size: Size.infinite,

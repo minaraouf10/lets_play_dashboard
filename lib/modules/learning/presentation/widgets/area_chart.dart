@@ -8,8 +8,8 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/engagement_stats.dart';
 
-/// Port of the page's `area()` helper: a gridded area chart with a drawn-on
-/// stroke, gradient fill, and a white-cored dot at every sample.
+/// A gridded area chart: the line draws itself on, the area beneath fades in
+/// under a vertical gradient, and a white-cored dot marks every sample.
 class AreaChart extends StatefulWidget {
   const AreaChart({
     required this.points,
@@ -25,7 +25,7 @@ class AreaChart extends StatefulWidget {
   final List<TimeSeriesPoint> points;
   final Color color;
 
-  /// Upper bound of the y-axis, matching the `max` option in the source.
+  /// Upper bound of the y-axis.
   final double maxY;
 
   final double bottomPadding;
@@ -178,8 +178,8 @@ class _AreaChartPainter extends CustomPainter {
     }
   }
 
-  /// The area under the curve, filled with the same vertical gradient the
-  /// source builds in `<defs>` (28% → 2% opacity).
+  /// The area under the curve, filled with a vertical gradient that fades
+  /// from 28% opacity at the line down to 2% at the baseline.
   void _paintFill(
     Canvas canvas,
     Path stroke,
@@ -207,7 +207,7 @@ class _AreaChartPainter extends CustomPainter {
     canvas.drawPath(fill, paint);
   }
 
-  /// Draws the stroke progressively, mirroring the `strokeDashoffset` reveal.
+  /// Draws the line progressively, so it appears to be traced left to right.
   void _paintStroke(Canvas canvas, Path stroke) {
     final Paint paint = Paint()
       ..color = color

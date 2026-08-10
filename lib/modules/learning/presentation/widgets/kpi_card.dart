@@ -6,12 +6,11 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/count_up_text.dart';
 import '../../domain/entities/dashboard_metric.dart';
 
-/// `.card.kpi` — eyebrow, counted-up value, delta badge, and the accent bar
-/// pinned flush along the card's bottom edge.
+/// A headline metric card: label, counted-up value, change badge, and an
+/// accent bar pinned flush along the bottom edge.
 ///
 /// This builds its own surface rather than reusing `BrickCard`, because the
-/// `.barline` has to bleed past the card's padding to the very edge — which is
-/// what `position:absolute; left:0; right:0; bottom:0` does in the source.
+/// accent bar has to bleed past the card's padding to the very edge.
 class KpiCard extends StatelessWidget {
   const KpiCard({
     required this.metric,
@@ -21,7 +20,7 @@ class KpiCard extends StatelessWidget {
 
   final DashboardMetric metric;
 
-  /// Drives the studs and the bottom `.barline`.
+  /// Colours the studs and the accent bar along the bottom edge.
   final Color accent;
 
   @override
@@ -36,7 +35,7 @@ class KpiCard extends StatelessWidget {
             border: Border.all(color: AppColors.line),
             boxShadow: AppColors.shadow,
           ),
-          // `.kpi { overflow:hidden }` — keeps the barline inside the radius.
+          // Keeps the accent bar inside the card's rounded corners.
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppDimens.cardRadius),
             child: Stack(
@@ -129,7 +128,7 @@ class _Body extends StatelessWidget {
   }
 }
 
-/// `.kpi .foot` — the delta badge plus its supporting caption.
+/// The change badge plus its supporting caption.
 class _Footer extends StatelessWidget {
   const _Footer({required this.metric});
 
@@ -167,7 +166,7 @@ class _Footer extends StatelessWidget {
   }
 }
 
-/// `.card .studs` for KPI cards — the nubs take the card's accent colour.
+/// The pair of brick studs on a KPI card, in the card's accent colour.
 class _Studs extends StatelessWidget {
   const _Studs({required this.color});
 
